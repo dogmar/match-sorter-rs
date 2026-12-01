@@ -1,0 +1,29 @@
+[package]
+name = "match-sorter"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A faithful Rust port of match-sorter: filter and sort a list by how well each item matches a query"
+license = "MIT"
+repository = "https://github.com/dogmar/match-sorter"
+keywords = ["fuzzy", "search", "filter", "sort", "match"]
+categories = ["text-processing", "algorithms"]
+exclude = ["/scripts", "/.github", "/upstream.json"]
+
+[features]
+# Item values as `serde_json::Value`, with upstream's dotted key paths (`Key::path`).
+json = ["dep:serde_json"]
+
+[dependencies]
+icu_collator = "2"
+serde_json = { version = "1", optional = true }
+unicode-normalization = "0.1.24"
+
+[dev-dependencies]
+libtest-mimic = "0.8"
+match-sorter = { path = ".", features = ["json"] }
+serde_json = "1"
+
+[[test]]
+name = "upstream"
+harness = false

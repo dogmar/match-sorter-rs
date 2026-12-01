@@ -1,0 +1,3856 @@
+{
+  "upstream": "8.3.2",
+  "tests": [
+    {
+      "title": "returns an empty array with a string that matches no items",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "Chakotay",
+            "Charzard"
+          ],
+          "value": "nomatch",
+          "result": []
+        }
+      ]
+    },
+    {
+      "title": "returns the items that match",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "Chakotay",
+            "Brunt",
+            "Charzard"
+          ],
+          "value": "Ch",
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "Chakotay",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 2,
+              "rankedValue": "Charzard",
+              "rank": 5,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "returns items that match in the best order",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "The Tail of Two Cities 1",
+            "tTOtc",
+            "ttotc",
+            "The 1-ttotc-2 container",
+            "The Tail of Forty Cities",
+            "The Tail of Two Cities",
+            "kebab-ttotc-case",
+            "Word starts with ttotc-first right?",
+            "The Tail of Fifty Cities",
+            "no match",
+            "The second 3-ttotc-4 container",
+            "ttotc-starts with",
+            "Another word starts with ttotc-second, super!",
+            "ttotc-2nd-starts with",
+            "TTotc"
+          ],
+          "value": "ttotc",
+          "result": [
+            {
+              "index": 2,
+              "rankedValue": "ttotc",
+              "rank": 7,
+              "keyIndex": -1
+            },
+            {
+              "index": 1,
+              "rankedValue": "tTOtc",
+              "rank": 6,
+              "keyIndex": -1
+            },
+            {
+              "index": 14,
+              "rankedValue": "TTotc",
+              "rank": 6,
+              "keyIndex": -1
+            },
+            {
+              "index": 13,
+              "rankedValue": "ttotc-2nd-starts with",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 11,
+              "rankedValue": "ttotc-starts with",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 12,
+              "rankedValue": "Another word starts with ttotc-second, super!",
+              "rank": 4,
+              "keyIndex": -1
+            },
+            {
+              "index": 7,
+              "rankedValue": "Word starts with ttotc-first right?",
+              "rank": 4,
+              "keyIndex": -1
+            },
+            {
+              "index": 6,
+              "rankedValue": "kebab-ttotc-case",
+              "rank": 3,
+              "keyIndex": -1
+            },
+            {
+              "index": 3,
+              "rankedValue": "The 1-ttotc-2 container",
+              "rank": 3,
+              "keyIndex": -1
+            },
+            {
+              "index": 10,
+              "rankedValue": "The second 3-ttotc-4 container",
+              "rank": 3,
+              "keyIndex": -1
+            },
+            {
+              "index": 5,
+              "rankedValue": "The Tail of Two Cities",
+              "rank": 2,
+              "keyIndex": -1
+            },
+            {
+              "index": 0,
+              "rankedValue": "The Tail of Two Cities 1",
+              "rank": 2,
+              "keyIndex": -1
+            },
+            {
+              "index": 8,
+              "rankedValue": "The Tail of Fifty Cities",
+              "rank": 1.0555555555555556,
+              "keyIndex": -1
+            },
+            {
+              "index": 4,
+              "rankedValue": "The Tail of Forty Cities",
+              "rank": 1.0555555555555556,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "no match for single character inputs that are not equal",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "abc"
+          ],
+          "value": "d",
+          "result": []
+        }
+      ]
+    },
+    {
+      "title": "can handle objects when specifying a key",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "name": "baz"
+            },
+            {
+              "name": "bat"
+            },
+            {
+              "name": "foo"
+            }
+          ],
+          "value": "ba",
+          "options": {
+            "keys": [
+              "name"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "bat",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "baz",
+              "rank": 5,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "can handle multiple keys specified",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "name": "baz",
+              "reverse": "zab"
+            },
+            {
+              "name": "bat",
+              "reverse": "tab"
+            },
+            {
+              "name": "foo",
+              "reverse": "oof"
+            },
+            {
+              "name": "bag",
+              "reverse": "gab"
+            }
+          ],
+          "value": "ab",
+          "options": {
+            "keys": [
+              "name",
+              "reverse"
+            ]
+          },
+          "result": [
+            {
+              "index": 3,
+              "rankedValue": "gab",
+              "rank": 3,
+              "keyIndex": 1
+            },
+            {
+              "index": 1,
+              "rankedValue": "tab",
+              "rank": 3,
+              "keyIndex": 1
+            },
+            {
+              "index": 0,
+              "rankedValue": "zab",
+              "rank": 3,
+              "keyIndex": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "with multiple keys specified, all other things being equal, it prioritizes key index over alphabetizing",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "first": "not",
+              "second": "not",
+              "third": "match"
+            },
+            {
+              "first": "not",
+              "second": "not",
+              "third": "not",
+              "fourth": "match"
+            },
+            {
+              "first": "not",
+              "second": "match"
+            },
+            {
+              "first": "match",
+              "second": "not"
+            }
+          ],
+          "value": "match",
+          "options": {
+            "keys": [
+              "first",
+              "second",
+              "third",
+              "fourth"
+            ]
+          },
+          "result": [
+            {
+              "index": 3,
+              "rankedValue": "match",
+              "rank": 7,
+              "keyIndex": 0
+            },
+            {
+              "index": 2,
+              "rankedValue": "match",
+              "rank": 7,
+              "keyIndex": 1
+            },
+            {
+              "index": 0,
+              "rankedValue": "match",
+              "rank": 7,
+              "keyIndex": 2
+            },
+            {
+              "index": 1,
+              "rankedValue": "match",
+              "rank": 7,
+              "keyIndex": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "can handle the number 0 as a property value",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "name": "A",
+              "age": 0
+            },
+            {
+              "name": "B",
+              "age": 1
+            },
+            {
+              "name": "C",
+              "age": 2
+            },
+            {
+              "name": "D",
+              "age": 3
+            }
+          ],
+          "value": "0",
+          "options": {
+            "keys": [
+              "age"
+            ]
+          },
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "0",
+              "rank": 7,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "can handle object with nested keys",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "name": {
+                "first": "baz"
+              }
+            },
+            {
+              "name": {
+                "first": "bat"
+              }
+            },
+            {
+              "name": {
+                "first": "foo"
+              }
+            },
+            {
+              "name": null
+            },
+            {},
+            null
+          ],
+          "value": "ba",
+          "options": {
+            "keys": [
+              "name.first"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "bat",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "baz",
+              "rank": 5,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "can handle object with an array of values with nested keys with a specific index",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "aliases": [
+                {
+                  "name": {
+                    "first": "baz"
+                  }
+                },
+                {
+                  "name": {
+                    "first": "foo"
+                  }
+                },
+                {
+                  "name": null
+                }
+              ]
+            },
+            {
+              "aliases": [
+                {
+                  "name": {
+                    "first": "foo"
+                  }
+                },
+                {
+                  "name": {
+                    "first": "bat"
+                  }
+                },
+                null
+              ]
+            },
+            {
+              "aliases": [
+                {
+                  "name": {
+                    "first": "foo"
+                  }
+                },
+                {
+                  "name": {
+                    "first": "foo"
+                  }
+                }
+              ]
+            },
+            {
+              "aliases": null
+            },
+            {},
+            null
+          ],
+          "value": "ba",
+          "options": {
+            "keys": [
+              "aliases.0.name.first"
+            ]
+          },
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "baz",
+              "rank": 5,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "can handle object with an array of values with nested keys with a wildcard",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "aliases": [
+                {
+                  "name": {
+                    "first": "baz"
+                  }
+                },
+                {
+                  "name": {
+                    "first": "foo"
+                  }
+                },
+                {
+                  "name": null
+                }
+              ]
+            },
+            {
+              "aliases": [
+                {
+                  "name": {
+                    "first": "foo"
+                  }
+                },
+                {
+                  "name": {
+                    "first": "bat"
+                  }
+                },
+                null
+              ]
+            },
+            {
+              "aliases": [
+                {
+                  "name": {
+                    "first": "foo"
+                  }
+                },
+                {
+                  "name": {
+                    "first": "foo"
+                  }
+                }
+              ]
+            },
+            {
+              "aliases": null
+            },
+            {},
+            null
+          ],
+          "value": "ba",
+          "options": {
+            "keys": [
+              "aliases.*.name.first"
+            ]
+          },
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "baz",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 1,
+              "rankedValue": "bat",
+              "rank": 5,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "can handle property callback",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "name": {
+                "first": "baz"
+              }
+            },
+            {
+              "name": {
+                "first": "bat"
+              }
+            },
+            {
+              "name": {
+                "first": "foo"
+              }
+            }
+          ],
+          "value": "ba",
+          "options": {
+            "keys": [
+              {
+                "$fn": "(item) => item.name.first"
+              }
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "bat",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "baz",
+              "rank": 5,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "can handle keys that are an array of values",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "favoriteIceCream": [
+                "mint",
+                "chocolate"
+              ]
+            },
+            {
+              "favoriteIceCream": [
+                "candy cane",
+                "brownie"
+              ]
+            },
+            {
+              "favoriteIceCream": [
+                "birthday cake",
+                "rocky road",
+                "strawberry"
+              ]
+            }
+          ],
+          "value": "cc",
+          "options": {
+            "keys": [
+              "favoriteIceCream"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "candy cane",
+              "rank": 2,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "chocolate",
+              "rank": 1.3333333333333333,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "can handle keys that are an array of values with a wildcard",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "favoriteIceCream": [
+                "mint",
+                "chocolate"
+              ]
+            },
+            {
+              "favoriteIceCream": [
+                "candy cane",
+                "brownie"
+              ]
+            },
+            {
+              "favoriteIceCream": [
+                "birthday cake",
+                "rocky road",
+                "strawberry"
+              ]
+            }
+          ],
+          "value": "cc",
+          "options": {
+            "keys": [
+              "favoriteIceCream.*"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "candy cane",
+              "rank": 2,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "chocolate",
+              "rank": 1.3333333333333333,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "can handle nested keys that are an array of values",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "favorite": {
+                "iceCream": [
+                  "mint",
+                  "chocolate"
+                ]
+              }
+            },
+            {
+              "favorite": {
+                "iceCream": [
+                  "candy cane",
+                  "brownie"
+                ]
+              }
+            },
+            {
+              "favorite": {
+                "iceCream": [
+                  "birthday cake",
+                  "rocky road",
+                  "strawberry"
+                ]
+              }
+            }
+          ],
+          "value": "cc",
+          "options": {
+            "keys": [
+              "favorite.iceCream"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "candy cane",
+              "rank": 2,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "chocolate",
+              "rank": 1.3333333333333333,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "can handle nested keys that are an array of values with a wildcard",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "favorite": {
+                "iceCream": [
+                  "mint",
+                  "chocolate"
+                ]
+              }
+            },
+            {
+              "favorite": {
+                "iceCream": [
+                  "candy cane",
+                  "brownie"
+                ]
+              }
+            },
+            {
+              "favorite": {
+                "iceCream": [
+                  "birthday cake",
+                  "rocky road",
+                  "strawberry"
+                ]
+              }
+            }
+          ],
+          "value": "cc",
+          "options": {
+            "keys": [
+              "favorite.iceCream.*"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "candy cane",
+              "rank": 2,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "chocolate",
+              "rank": 1.3333333333333333,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "can handle nested keys that are an array of objects with a single wildcard",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "favorite": {
+                "iceCream": [
+                  {
+                    "tastes": [
+                      "vanilla",
+                      "mint"
+                    ]
+                  },
+                  {
+                    "tastes": [
+                      "vanilla",
+                      "chocolate"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "favorite": {
+                "iceCream": [
+                  {
+                    "tastes": [
+                      "vanilla",
+                      "candy cane"
+                    ]
+                  },
+                  {
+                    "tastes": [
+                      "vanilla",
+                      "brownie"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "favorite": {
+                "iceCream": [
+                  {
+                    "tastes": [
+                      "vanilla",
+                      "birthday cake"
+                    ]
+                  },
+                  {
+                    "tastes": [
+                      "vanilla",
+                      "rocky road"
+                    ]
+                  },
+                  {
+                    "tastes": [
+                      "strawberry"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "value": "cc",
+          "options": {
+            "keys": [
+              "favorite.iceCream.*.tastes"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "candy cane",
+              "rank": 2,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "chocolate",
+              "rank": 1.3333333333333333,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "can handle nested keys that are an array of objects with two wildcards",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "favorite": {
+                "iceCream": [
+                  {
+                    "tastes": [
+                      "vanilla",
+                      "mint"
+                    ]
+                  },
+                  {
+                    "tastes": [
+                      "vanilla",
+                      "chocolate"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "favorite": {
+                "iceCream": [
+                  {
+                    "tastes": [
+                      "vanilla",
+                      "candy cane"
+                    ]
+                  },
+                  {
+                    "tastes": [
+                      "vanilla",
+                      "brownie"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "favorite": {
+                "iceCream": [
+                  {
+                    "tastes": [
+                      "vanilla",
+                      "birthday cake"
+                    ]
+                  },
+                  {
+                    "tastes": [
+                      "vanilla",
+                      "rocky road"
+                    ]
+                  },
+                  {
+                    "tastes": [
+                      "strawberry"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "value": "cc",
+          "options": {
+            "keys": [
+              "favorite.iceCream.*.tastes.*"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "candy cane",
+              "rank": 2,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "chocolate",
+              "rank": 1.3333333333333333,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "can handle keys with a maxRanking",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "tea": "Earl Grey",
+              "alias": "A"
+            },
+            {
+              "tea": "Assam",
+              "alias": "B"
+            },
+            {
+              "tea": "Black",
+              "alias": "C"
+            }
+          ],
+          "value": "A",
+          "options": {
+            "keys": [
+              "tea",
+              {
+                "maxRanking": 5,
+                "key": "alias"
+              }
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "Assam",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "A",
+              "rank": 5,
+              "keyIndex": 1
+            },
+            {
+              "index": 2,
+              "rankedValue": "Black",
+              "rank": 3,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "can handle keys with a minRanking",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "tea": "Milk",
+              "alias": "moo"
+            },
+            {
+              "tea": "Oolong",
+              "alias": "B"
+            },
+            {
+              "tea": "Green",
+              "alias": "C"
+            }
+          ],
+          "value": "oo",
+          "options": {
+            "keys": [
+              "tea",
+              {
+                "minRanking": 6,
+                "key": "alias"
+              }
+            ]
+          },
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "moo",
+              "rank": 6,
+              "keyIndex": 1
+            },
+            {
+              "index": 1,
+              "rankedValue": "Oolong",
+              "rank": 5,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "when using arrays of values, when things are equal, the one with the higher key index wins",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "favoriteIceCream": [
+                "mint",
+                "chocolate"
+              ]
+            },
+            {
+              "favoriteIceCream": [
+                "chocolate",
+                "brownie"
+              ]
+            }
+          ],
+          "value": "chocolate",
+          "options": {
+            "keys": [
+              "favoriteIceCream"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "chocolate",
+              "rank": 7,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "chocolate",
+              "rank": 7,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "when providing a rank threshold of NO_MATCH, it returns all of the items",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "orange",
+            "apple",
+            "grape",
+            "banana"
+          ],
+          "value": "ap",
+          "options": {
+            "threshold": 0
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "apple",
+              "rank": 5,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 2,
+              "rankedValue": "grape",
+              "rank": 3,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 3,
+              "rankedValue": "banana",
+              "rank": 0,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "orange",
+              "rank": 0,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "when providing a rank threshold of EQUAL, it returns only the items that are equal",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "google",
+            "airbnb",
+            "apple",
+            "apply",
+            "app"
+          ],
+          "value": "app",
+          "options": {
+            "threshold": 6
+          },
+          "result": [
+            {
+              "index": 4,
+              "rankedValue": "app",
+              "rank": 7,
+              "keyIndex": -1,
+              "keyThreshold": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "when providing a rank threshold of CASE_SENSITIVE_EQUAL, it returns only case-sensitive equal matches",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "google",
+            "airbnb",
+            "apple",
+            "apply",
+            "app",
+            "aPp",
+            "App"
+          ],
+          "value": "app",
+          "options": {
+            "threshold": 7
+          },
+          "result": [
+            {
+              "index": 4,
+              "rankedValue": "app",
+              "rank": 7,
+              "keyIndex": -1,
+              "keyThreshold": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "when providing a rank threshold of WORD_STARTS_WITH, it returns only the items that are equal",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "fiji apple",
+            "google",
+            "app",
+            "crabapple",
+            "apple",
+            "apply"
+          ],
+          "value": "app",
+          "options": {
+            "threshold": 4
+          },
+          "result": [
+            {
+              "index": 2,
+              "rankedValue": "app",
+              "rank": 7,
+              "keyIndex": -1,
+              "keyThreshold": 4
+            },
+            {
+              "index": 4,
+              "rankedValue": "apple",
+              "rank": 5,
+              "keyIndex": -1,
+              "keyThreshold": 4
+            },
+            {
+              "index": 5,
+              "rankedValue": "apply",
+              "rank": 5,
+              "keyIndex": -1,
+              "keyThreshold": 4
+            },
+            {
+              "index": 0,
+              "rankedValue": "fiji apple",
+              "rank": 4,
+              "keyIndex": -1,
+              "keyThreshold": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "when providing a rank threshold of WORD_STARTS_WITH, correctly return items that have a word after a suffix",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "fiji apple",
+            "google",
+            "app",
+            "crabapple",
+            "apple",
+            "apply",
+            "snappy apple"
+          ],
+          "value": "app",
+          "options": {
+            "threshold": 4
+          },
+          "result": [
+            {
+              "index": 2,
+              "rankedValue": "app",
+              "rank": 7,
+              "keyIndex": -1,
+              "keyThreshold": 4
+            },
+            {
+              "index": 4,
+              "rankedValue": "apple",
+              "rank": 5,
+              "keyIndex": -1,
+              "keyThreshold": 4
+            },
+            {
+              "index": 5,
+              "rankedValue": "apply",
+              "rank": 5,
+              "keyIndex": -1,
+              "keyThreshold": 4
+            },
+            {
+              "index": 0,
+              "rankedValue": "fiji apple",
+              "rank": 4,
+              "keyIndex": -1,
+              "keyThreshold": 4
+            },
+            {
+              "index": 6,
+              "rankedValue": "snappy apple",
+              "rank": 4,
+              "keyIndex": -1,
+              "keyThreshold": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "when providing a rank threshold of ACRONYM, it returns only the items that meet the rank",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "apple",
+            "atop",
+            "alpaca",
+            "vamped"
+          ],
+          "value": "ap",
+          "options": {
+            "threshold": 2
+          },
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "apple",
+              "rank": 5,
+              "keyIndex": -1,
+              "keyThreshold": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "defaults to ignore diacritics",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "jalapeño",
+            "à la carte",
+            "café",
+            "papier-mâché",
+            "à la mode"
+          ],
+          "value": "aa",
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "jalapeño",
+              "rank": 1.5,
+              "keyIndex": -1
+            },
+            {
+              "index": 1,
+              "rankedValue": "à la carte",
+              "rank": 1.3333333333333333,
+              "keyIndex": -1
+            },
+            {
+              "index": 4,
+              "rankedValue": "à la mode",
+              "rank": 1.3333333333333333,
+              "keyIndex": -1
+            },
+            {
+              "index": 3,
+              "rankedValue": "papier-mâché",
+              "rank": 1.1428571428571428,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "takes diacritics in account when keepDiacritics specified as true",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "jalapeño",
+            "à la carte",
+            "papier-mâché",
+            "à la mode"
+          ],
+          "value": "aa",
+          "options": {
+            "keepDiacritics": true
+          },
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "jalapeño",
+              "rank": 1.5,
+              "keyIndex": -1
+            },
+            {
+              "index": 1,
+              "rankedValue": "à la carte",
+              "rank": 1.3333333333333333,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "matches decomposed (NFD) Hangul with a composed (NFC) query",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "홍길동",
+            "김철수"
+          ],
+          "value": "홍길",
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "홍길동",
+              "rank": 5,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "matches a decomposed (NFD) query against composed (NFC) items",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "café",
+            "cafeteria"
+          ],
+          "value": "café",
+          "options": {
+            "keepDiacritics": true
+          },
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "café",
+              "rank": 7,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "sorts items based on how closely they match",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "Antigua and Barbuda",
+            "India",
+            "Bosnia and Herzegovina",
+            "Indonesia"
+          ],
+          "value": "Ina",
+          "result": [
+            {
+              "index": 2,
+              "rankedValue": "Bosnia and Herzegovina",
+              "rank": 3,
+              "keyIndex": -1
+            },
+            {
+              "index": 1,
+              "rankedValue": "India",
+              "rank": 1.25,
+              "keyIndex": -1
+            },
+            {
+              "index": 3,
+              "rankedValue": "Indonesia",
+              "rank": 1.125,
+              "keyIndex": -1
+            },
+            {
+              "index": 0,
+              "rankedValue": "Antigua and Barbuda",
+              "rank": 1.1,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "sort when search value is absent",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "tea": "Milk",
+              "alias": "moo"
+            },
+            {
+              "tea": "Oolong",
+              "alias": "B"
+            },
+            {
+              "tea": "Green",
+              "alias": "C"
+            }
+          ],
+          "value": "",
+          "options": {
+            "keys": [
+              "tea"
+            ]
+          },
+          "result": [
+            {
+              "index": 2,
+              "rankedValue": "Green",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "Milk",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 1,
+              "rankedValue": "Oolong",
+              "rank": 5,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "only match when key meets threshold",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "name": "Fred",
+              "color": "Orange"
+            },
+            {
+              "name": "Jen",
+              "color": "Red"
+            }
+          ],
+          "value": "ed",
+          "options": {
+            "keys": [
+              {
+                "threshold": 5,
+                "key": "name"
+              },
+              "color"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "Red",
+              "rank": 3,
+              "keyIndex": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "should match when key threshold is lower than the default threshold",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "name": "Fred",
+              "color": "Orange"
+            },
+            {
+              "name": "Jen",
+              "color": "Red"
+            }
+          ],
+          "value": "ed",
+          "options": {
+            "keys": [
+              "name",
+              {
+                "threshold": 3,
+                "key": "color"
+              }
+            ],
+            "threshold": 5
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "Red",
+              "rank": 3,
+              "keyIndex": 1,
+              "keyThreshold": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "case insensitive cyrillic match",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "Привет",
+            "Лед"
+          ],
+          "value": "л",
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "Лед",
+              "rank": 5,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "should sort same ranked items alphabetically while when mixed with diacritics",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "jalapeño",
+            "anothernodiacritics",
+            "à la carte",
+            "nodiacritics",
+            "café",
+            "papier-mâché",
+            "à la mode"
+          ],
+          "value": "z",
+          "options": {
+            "threshold": 0
+          },
+          "result": [
+            {
+              "index": 2,
+              "rankedValue": "à la carte",
+              "rank": 0,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 6,
+              "rankedValue": "à la mode",
+              "rank": 0,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 1,
+              "rankedValue": "anothernodiacritics",
+              "rank": 0,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 4,
+              "rankedValue": "café",
+              "rank": 0,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "jalapeño",
+              "rank": 0,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 3,
+              "rankedValue": "nodiacritics",
+              "rank": 0,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 5,
+              "rankedValue": "papier-mâché",
+              "rank": 0,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "returns objects in their original order",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "country": "Italy",
+              "counter": 3
+            },
+            {
+              "country": "Italy",
+              "counter": 2
+            },
+            {
+              "country": "Italy",
+              "counter": 1
+            }
+          ],
+          "value": "Italy",
+          "options": {
+            "keys": [
+              "country",
+              "counter"
+            ]
+          },
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "Italy",
+              "rank": 7,
+              "keyIndex": 0
+            },
+            {
+              "index": 1,
+              "rankedValue": "Italy",
+              "rank": 7,
+              "keyIndex": 0
+            },
+            {
+              "index": 2,
+              "rankedValue": "Italy",
+              "rank": 7,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "supports a custom baseSort function for tie-breakers",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "appl",
+            "C apple",
+            "B apple",
+            "A apple",
+            "app",
+            "applebutter"
+          ],
+          "value": "apple",
+          "options": {
+            "baseSort": {
+              "$fn": "(a, b) => a.index < b.index ? -1 : 1"
+            }
+          },
+          "result": [
+            {
+              "index": 5,
+              "rankedValue": "applebutter",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 1,
+              "rankedValue": "C apple",
+              "rank": 4,
+              "keyIndex": -1
+            },
+            {
+              "index": 2,
+              "rankedValue": "B apple",
+              "rank": 4,
+              "keyIndex": -1
+            },
+            {
+              "index": 3,
+              "rankedValue": "A apple",
+              "rank": 4,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "sorts simple items alphabetically",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "a'd",
+            "a-c",
+            "a_b",
+            "a a"
+          ],
+          "value": "",
+          "result": [
+            {
+              "index": 3,
+              "rankedValue": "a a",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 2,
+              "rankedValue": "a_b",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 1,
+              "rankedValue": "a-c",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 0,
+              "rankedValue": "a'd",
+              "rank": 5,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "can work around non space separated words",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "name": "Janice_Kurtis"
+            },
+            {
+              "name": "Fred_Mertz"
+            },
+            {
+              "name": "George_Foreman"
+            },
+            {
+              "name": "Jen_Smith"
+            }
+          ],
+          "value": "js",
+          "options": {
+            "keys": [
+              {
+                "$fn": "(item) => item.name.replace(/_/g, \" \")"
+              }
+            ]
+          },
+          "result": [
+            {
+              "index": 3,
+              "rankedValue": "Jen Smith",
+              "rank": 2,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "Janice Kurtis",
+              "rank": 1.0833333333333333,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "support a custom sortRankedValues function to overriding all sorting functionality",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            "appl",
+            "C apple",
+            "B apple",
+            "A apple",
+            "app",
+            "applebutter"
+          ],
+          "value": "",
+          "options": {
+            "sorter": {
+              "$fn": "(rankedItems) => { return [...rankedItems].reverse(); }"
+            }
+          },
+          "result": [
+            {
+              "index": 5,
+              "rankedValue": "applebutter",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 4,
+              "rankedValue": "app",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 3,
+              "rankedValue": "A apple",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 2,
+              "rankedValue": "B apple",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 1,
+              "rankedValue": "C apple",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 0,
+              "rankedValue": "appl",
+              "rank": 5,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "can return ranked items with ranking metadata attached",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            {
+              "tea": "Earl Grey",
+              "alias": "A"
+            },
+            {
+              "tea": "Assam",
+              "alias": "B"
+            },
+            {
+              "tea": "Black",
+              "alias": "C"
+            }
+          ],
+          "value": "A",
+          "options": {
+            "keys": [
+              "tea",
+              {
+                "maxRanking": 5,
+                "key": "alias"
+              }
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "Assam",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "A",
+              "rank": 5,
+              "keyIndex": 1
+            },
+            {
+              "index": 2,
+              "rankedValue": "Black",
+              "rank": 3,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "can return ranked items without passing options",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            "hello",
+            "hey",
+            "sup"
+          ],
+          "value": "h",
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "hello",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 1,
+              "rankedValue": "hey",
+              "rank": 5,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "key order tie-breaking with array values > a match on an earlier array-valued key wins same-rank ties (string key)",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            {
+              "name": "Apple",
+              "tags": [
+                "fruit"
+              ]
+            },
+            {
+              "name": "Pear",
+              "tags": [
+                "fruit",
+                "green",
+                "apple-like"
+              ]
+            }
+          ],
+          "value": "app",
+          "options": {
+            "keys": [
+              "tags",
+              "name"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "apple-like",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "Apple",
+              "rank": 5,
+              "keyIndex": 1
+            }
+          ]
+        },
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "name": "Apple",
+              "tags": [
+                "fruit"
+              ]
+            },
+            {
+              "name": "Pear",
+              "tags": [
+                "fruit",
+                "green",
+                "apple-like"
+              ]
+            }
+          ],
+          "value": "app",
+          "options": {
+            "keys": [
+              "tags",
+              "name"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "apple-like",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "Apple",
+              "rank": 5,
+              "keyIndex": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "key order tie-breaking with array values > a match on an earlier array-valued key wins same-rank ties (object key)",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            {
+              "name": "Apple",
+              "tags": [
+                "fruit"
+              ]
+            },
+            {
+              "name": "Pear",
+              "tags": [
+                "fruit",
+                "green",
+                "apple-like"
+              ]
+            }
+          ],
+          "value": "app",
+          "options": {
+            "keys": [
+              {
+                "key": "tags"
+              },
+              "name"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "apple-like",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "Apple",
+              "rank": 5,
+              "keyIndex": 1
+            }
+          ]
+        },
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "name": "Apple",
+              "tags": [
+                "fruit"
+              ]
+            },
+            {
+              "name": "Pear",
+              "tags": [
+                "fruit",
+                "green",
+                "apple-like"
+              ]
+            }
+          ],
+          "value": "app",
+          "options": {
+            "keys": [
+              {
+                "key": "tags"
+              },
+              "name"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "apple-like",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "Apple",
+              "rank": 5,
+              "keyIndex": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "key order tie-breaking with array values > a match on an earlier array-valued key wins same-rank ties (object key with minRanking)",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            {
+              "name": "Apple",
+              "tags": [
+                "fruit"
+              ]
+            },
+            {
+              "name": "Pear",
+              "tags": [
+                "fruit",
+                "green",
+                "apple-like"
+              ]
+            }
+          ],
+          "value": "app",
+          "options": {
+            "keys": [
+              {
+                "key": "tags",
+                "minRanking": 1
+              },
+              "name"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "apple-like",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "Apple",
+              "rank": 5,
+              "keyIndex": 1
+            }
+          ]
+        },
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "name": "Apple",
+              "tags": [
+                "fruit"
+              ]
+            },
+            {
+              "name": "Pear",
+              "tags": [
+                "fruit",
+                "green",
+                "apple-like"
+              ]
+            }
+          ],
+          "value": "app",
+          "options": {
+            "keys": [
+              {
+                "key": "tags",
+                "minRanking": 1
+              },
+              "name"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "apple-like",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "Apple",
+              "rank": 5,
+              "keyIndex": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "key order tie-breaking with array values > a match on an earlier array-valued key wins same-rank ties (function key)",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            {
+              "name": "Apple",
+              "tags": [
+                "fruit"
+              ]
+            },
+            {
+              "name": "Pear",
+              "tags": [
+                "fruit",
+                "green",
+                "apple-like"
+              ]
+            }
+          ],
+          "value": "app",
+          "options": {
+            "keys": [
+              {
+                "$fn": "(item) => item.tags"
+              },
+              "name"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "apple-like",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "Apple",
+              "rank": 5,
+              "keyIndex": 1
+            }
+          ]
+        },
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "name": "Apple",
+              "tags": [
+                "fruit"
+              ]
+            },
+            {
+              "name": "Pear",
+              "tags": [
+                "fruit",
+                "green",
+                "apple-like"
+              ]
+            }
+          ],
+          "value": "app",
+          "options": {
+            "keys": [
+              {
+                "$fn": "(item) => item.tags"
+              },
+              "name"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "apple-like",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "Apple",
+              "rank": 5,
+              "keyIndex": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "key order tie-breaking with array values > a match on an earlier nested wildcard key wins same-rank ties",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            {
+              "name": "Apple",
+              "aliases": [
+                {
+                  "label": "fruit"
+                }
+              ]
+            },
+            {
+              "name": "Pear",
+              "aliases": [
+                {
+                  "label": "fruit"
+                },
+                {
+                  "label": "green"
+                },
+                {
+                  "label": "apple-like"
+                }
+              ]
+            }
+          ],
+          "value": "app",
+          "options": {
+            "keys": [
+              "aliases.*.label",
+              "name"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "apple-like",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "Apple",
+              "rank": 5,
+              "keyIndex": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "key order tie-breaking with array values > maxRanking on an earlier array-valued key still applies",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            {
+              "name": "Apple",
+              "tags": [
+                "fruit"
+              ]
+            },
+            {
+              "name": "Pear",
+              "tags": [
+                "fruit",
+                "green",
+                "apple-like"
+              ]
+            }
+          ],
+          "value": "app",
+          "options": {
+            "keys": [
+              {
+                "key": "tags",
+                "maxRanking": 3
+              },
+              "name"
+            ]
+          },
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "Apple",
+              "rank": 5,
+              "keyIndex": 1
+            },
+            {
+              "index": 1,
+              "rankedValue": "apple-like",
+              "rank": 3,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "key order tie-breaking with array values > element position within an array still breaks ties before baseSort",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "name": "first",
+              "tags": [
+                "zz",
+                "apple"
+              ]
+            },
+            {
+              "name": "second",
+              "tags": [
+                "apricot",
+                "zz"
+              ]
+            }
+          ],
+          "value": "ap",
+          "options": {
+            "keys": [
+              "tags"
+            ],
+            "baseSort": {
+              "$fn": "(a, b) => String(a.rankedValue).localeCompare(String(b.rankedValue))"
+            }
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "apricot",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "apple",
+              "rank": 5,
+              "keyIndex": 0
+            }
+          ]
+        },
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "name": "first",
+              "tags": [
+                "zz",
+                "apple"
+              ]
+            },
+            {
+              "name": "second",
+              "tags": [
+                "apricot",
+                "zz"
+              ]
+            }
+          ],
+          "value": "ap",
+          "options": {
+            "keys": [
+              "name",
+              "tags"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "apricot",
+              "rank": 5,
+              "keyIndex": 1
+            },
+            {
+              "index": 0,
+              "rankedValue": "apple",
+              "rank": 5,
+              "keyIndex": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "key order tie-breaking with array values > element position ties are not affected by the length of earlier keys",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            {
+              "name": "first",
+              "aliases": [
+                "x",
+                "y",
+                "z"
+              ],
+              "tags": [
+                "apple"
+              ]
+            },
+            {
+              "name": "second",
+              "aliases": [],
+              "tags": [
+                "zz",
+                "apricot"
+              ]
+            }
+          ],
+          "value": "ap",
+          "options": {
+            "keys": [
+              "aliases",
+              "tags"
+            ]
+          },
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "apple",
+              "rank": 5,
+              "keyIndex": 1
+            },
+            {
+              "index": 1,
+              "rankedValue": "apricot",
+              "rank": 5,
+              "keyIndex": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "key order tie-breaking with array values > baseSort breaks ties when key and element position are equal",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "name": "first",
+              "tags": [
+                "apple"
+              ]
+            },
+            {
+              "name": "second",
+              "tags": [
+                "apricot"
+              ]
+            }
+          ],
+          "value": "ap",
+          "options": {
+            "keys": [
+              "tags"
+            ],
+            "baseSort": {
+              "$fn": "(a, b) => b.index - a.index"
+            }
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "apricot",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "apple",
+              "rank": 5,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "key order tie-breaking with array values > custom sorters receive keyIndex as the position in keys",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "name": "Apple",
+              "tags": [
+                "fruit"
+              ]
+            },
+            {
+              "name": "Pear",
+              "tags": [
+                "fruit",
+                "green",
+                "apple-like"
+              ]
+            }
+          ],
+          "value": "app",
+          "options": {
+            "keys": [
+              "tags",
+              "name"
+            ],
+            "sorter": {
+              "$fn": "(rankedItems) => [...rankedItems].sort((a, b) => b.keyIndex - a.keyIndex)"
+            }
+          },
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "Apple",
+              "rank": 5,
+              "keyIndex": 1
+            },
+            {
+              "index": 1,
+              "rankedValue": "apple-like",
+              "rank": 5,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "title": "Æ ranks as AE",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            "Æther",
+            "Aether",
+            "Ether",
+            "æsir"
+          ],
+          "value": "ae",
+          "result": [
+            {
+              "index": 3,
+              "rankedValue": "æsir",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 1,
+              "rankedValue": "Aether",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 0,
+              "rankedValue": "Æther",
+              "rank": 5,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Æ is kept with keepDiacritics",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            "Æther",
+            "Aether"
+          ],
+          "value": "ae",
+          "options": {
+            "keepDiacritics": true
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "Aether",
+              "rank": 5,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ø ranks as o",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            "Smørrebrød",
+            "Smorrebrod",
+            "Søren"
+          ],
+          "value": "smor",
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "Smorrebrod",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 0,
+              "rankedValue": "Smørrebrød",
+              "rank": 5,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "letters remove-accents leaves alone",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            "Straße",
+            "Strasse",
+            "Łódź",
+            "Lodz",
+            "Đà Nẵng",
+            "Da Nang"
+          ],
+          "value": "s",
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "Strasse",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 0,
+              "rankedValue": "Straße",
+              "rank": 5,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Vietnamese stacked diacritics",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            "Phở",
+            "Pho",
+            "Ấp",
+            "Ặc",
+            "Ầu"
+          ],
+          "value": "a",
+          "result": [
+            {
+              "index": 3,
+              "rankedValue": "Ặc",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 2,
+              "rankedValue": "Ấp",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 4,
+              "rankedValue": "Ầu",
+              "rank": 5,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Cyrillic й and ё",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            "йогурт",
+            "иогурт",
+            "ёлка",
+            "елка"
+          ],
+          "value": "иог",
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "иогурт",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 0,
+              "rankedValue": "йогурт",
+              "rank": 5,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "decomposed accents with keepDiacritics",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            "café",
+            "café",
+            "cafe"
+          ],
+          "value": "café",
+          "options": {
+            "keepDiacritics": true
+          },
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "café",
+              "rank": 7,
+              "keyIndex": -1
+            },
+            {
+              "index": 1,
+              "rankedValue": "café",
+              "rank": 7,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ties sort by root collation",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            "b",
+            "B",
+            "a",
+            "A",
+            "á",
+            "_a",
+            "-a",
+            " a",
+            "a1",
+            "a10",
+            "a2",
+            "ä",
+            "Z",
+            "z",
+            "'a",
+            "(a",
+            "1",
+            "é",
+            "e",
+            "E"
+          ],
+          "value": "",
+          "result": [
+            {
+              "index": 7,
+              "rankedValue": " a",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 5,
+              "rankedValue": "_a",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 6,
+              "rankedValue": "-a",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 14,
+              "rankedValue": "'a",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 15,
+              "rankedValue": "(a",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 16,
+              "rankedValue": "1",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 2,
+              "rankedValue": "a",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 3,
+              "rankedValue": "A",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 4,
+              "rankedValue": "á",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 11,
+              "rankedValue": "ä",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 8,
+              "rankedValue": "a1",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 9,
+              "rankedValue": "a10",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 10,
+              "rankedValue": "a2",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 0,
+              "rankedValue": "b",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 1,
+              "rankedValue": "B",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 18,
+              "rankedValue": "e",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 19,
+              "rankedValue": "E",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 17,
+              "rankedValue": "é",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 13,
+              "rankedValue": "z",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 12,
+              "rankedValue": "Z",
+              "rank": 5,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ties sort by root collation with mixed scripts",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            "яблоко",
+            "apple",
+            "Äpfel",
+            "äpfel",
+            "αβ",
+            "日本",
+            "عربي",
+            "😀",
+            "apple pie",
+            "apple-pie",
+            "applepie"
+          ],
+          "value": "",
+          "options": {
+            "threshold": 0
+          },
+          "result": [
+            {
+              "index": 7,
+              "rankedValue": "😀",
+              "rank": 5,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 3,
+              "rankedValue": "äpfel",
+              "rank": 5,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 2,
+              "rankedValue": "Äpfel",
+              "rank": 5,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 1,
+              "rankedValue": "apple",
+              "rank": 5,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 8,
+              "rankedValue": "apple pie",
+              "rank": 5,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 9,
+              "rankedValue": "apple-pie",
+              "rank": 5,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 10,
+              "rankedValue": "applepie",
+              "rank": 5,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 4,
+              "rankedValue": "αβ",
+              "rank": 5,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "яблоко",
+              "rank": 5,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 6,
+              "rankedValue": "عربي",
+              "rank": 5,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 5,
+              "rankedValue": "日本",
+              "rank": 5,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "closeness ranks are fractions",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            "abcdefghij",
+            "axxxbxxxc",
+            "abxc",
+            "a b c",
+            "xaxbxcx"
+          ],
+          "value": "abc",
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "abcdefghij",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 3,
+              "rankedValue": "a b c",
+              "rank": 2,
+              "keyIndex": -1
+            },
+            {
+              "index": 2,
+              "rankedValue": "abxc",
+              "rank": 1.3333333333333333,
+              "keyIndex": -1
+            },
+            {
+              "index": 4,
+              "rankedValue": "xaxbxcx",
+              "rank": 1.25,
+              "keyIndex": -1
+            },
+            {
+              "index": 1,
+              "rankedValue": "axxxbxxxc",
+              "rank": 1.125,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "positions count UTF-16 code units",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            "😀abc",
+            "a😀b😀c",
+            "a😀😀😀bc",
+            "ab"
+          ],
+          "value": "abc",
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "😀abc",
+              "rank": 3,
+              "keyIndex": -1
+            },
+            {
+              "index": 1,
+              "rankedValue": "a😀b😀c",
+              "rank": 1.1666666666666667,
+              "keyIndex": -1
+            },
+            {
+              "index": 2,
+              "rankedValue": "a😀😀😀bc",
+              "rank": 1.125,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "an astral query",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            "😀",
+            "x😀",
+            "😀😀",
+            "😃"
+          ],
+          "value": "😀",
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "😀",
+              "rank": 7,
+              "keyIndex": -1
+            },
+            {
+              "index": 2,
+              "rankedValue": "😀😀",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 1,
+              "rankedValue": "x😀",
+              "rank": 3,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "lowercasing that changes length",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            "İstanbul",
+            "istanbul",
+            "Istanbul"
+          ],
+          "value": "is",
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "istanbul",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 2,
+              "rankedValue": "Istanbul",
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 0,
+              "rankedValue": "İstanbul",
+              "rank": 5,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "final sigma",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            "ΟΔΟΣ",
+            "οδος",
+            "ΟΔΟΣ ΟΔΟΣ"
+          ],
+          "value": "οδος",
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "οδος",
+              "rank": 7,
+              "keyIndex": -1
+            },
+            {
+              "index": 0,
+              "rankedValue": "ΟΔΟΣ",
+              "rank": 6,
+              "keyIndex": -1
+            },
+            {
+              "index": 2,
+              "rankedValue": "ΟΔΟΣ ΟΔΟΣ",
+              "rank": 5,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "acronyms skip runs of spaces and hyphens",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            "the tail-spin test",
+            "multiple  spaces",
+            "edge--case",
+            "-leading",
+            "trailing-"
+          ],
+          "value": "tst",
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": "the tail-spin test",
+              "rank": 2,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "acronym of a doubled delimiter",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            "multiple  spaces",
+            "m s",
+            "edge--case"
+          ],
+          "value": "ms",
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "m s",
+              "rank": 2,
+              "keyIndex": -1
+            },
+            {
+              "index": 0,
+              "rankedValue": "multiple  spaces",
+              "rank": 2,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "keys that match nothing keep the item as the ranked value",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            {
+              "name": "x"
+            },
+            {
+              "name": "y"
+            },
+            {
+              "other": "zz"
+            }
+          ],
+          "value": "zz",
+          "options": {
+            "keys": [
+              "name"
+            ],
+            "threshold": 0
+          },
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": {
+                "name": "x"
+              },
+              "rank": 0,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 1,
+              "rankedValue": {
+                "name": "y"
+              },
+              "rank": 0,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 2,
+              "rankedValue": {
+                "other": "zz"
+              },
+              "rank": 0,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "an empty key list",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            {
+              "name": "x"
+            },
+            {
+              "name": "y"
+            }
+          ],
+          "value": "",
+          "options": {
+            "keys": [],
+            "threshold": 0
+          },
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": {
+                "name": "x"
+              },
+              "rank": 0,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            },
+            {
+              "index": 1,
+              "rankedValue": {
+                "name": "y"
+              },
+              "rank": 0,
+              "keyIndex": -1,
+              "keyThreshold": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "array values that are not strings",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            {
+              "tags": [
+                1,
+                2.5,
+                null,
+                true
+              ]
+            },
+            {
+              "tags": [
+                25,
+                "2.5"
+              ]
+            },
+            {
+              "tags": 2.5
+            }
+          ],
+          "value": "2.5",
+          "options": {
+            "keys": [
+              "tags"
+            ]
+          },
+          "result": [
+            {
+              "index": 2,
+              "rankedValue": "2.5",
+              "rank": 7,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": 2.5,
+              "rank": 7,
+              "keyIndex": 0
+            },
+            {
+              "index": 1,
+              "rankedValue": "2.5",
+              "rank": 7,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "paths into string and array properties",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            {
+              "name": "abc",
+              "tags": [
+                "one",
+                "two"
+              ]
+            },
+            {
+              "name": "abcdef",
+              "tags": [
+                "three"
+              ]
+            }
+          ],
+          "value": "3",
+          "options": {
+            "keys": [
+              "name.length",
+              "tags.length",
+              "tags.1",
+              "name.0"
+            ]
+          },
+          "result": [
+            {
+              "index": 0,
+              "rankedValue": 3,
+              "rank": 7,
+              "keyIndex": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "a wildcard over strings and objects",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            {
+              "a": [
+                "xy",
+                {
+                  "b": "xz"
+                }
+              ]
+            },
+            {
+              "a": {
+                "b": "xq"
+              }
+            },
+            {
+              "a": "x"
+            }
+          ],
+          "value": "x",
+          "options": {
+            "keys": [
+              "a.*",
+              "a.*.b",
+              "a.b"
+            ]
+          },
+          "result": [
+            {
+              "index": 2,
+              "rankedValue": "x",
+              "rank": 7,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "xy",
+              "rank": 5,
+              "keyIndex": 0
+            },
+            {
+              "index": 1,
+              "rankedValue": "xq",
+              "rank": 5,
+              "keyIndex": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "a key threshold above the default",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            {
+              "name": "Fred",
+              "color": "Red"
+            },
+            {
+              "name": "Edna",
+              "color": "Blue"
+            }
+          ],
+          "value": "ed",
+          "options": {
+            "keys": [
+              {
+                "key": "name",
+                "threshold": 5
+              },
+              {
+                "key": "color",
+                "maxRanking": 3
+              }
+            ],
+            "threshold": 2
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "Edna",
+              "rank": 5,
+              "keyIndex": 0,
+              "keyThreshold": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "minRanking does not lift a non-match",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            {
+              "a": "zzz",
+              "b": "abc"
+            },
+            {
+              "a": "abc",
+              "b": "zzz"
+            }
+          ],
+          "value": "ac",
+          "options": {
+            "keys": [
+              {
+                "key": "a",
+                "minRanking": 6
+              },
+              "b"
+            ]
+          },
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": "abc",
+              "rank": 6,
+              "keyIndex": 0
+            },
+            {
+              "index": 0,
+              "rankedValue": "abc",
+              "rank": 1.5,
+              "keyIndex": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "numbers as items without keys",
+      "calls": [
+        {
+          "fn": "matchSorterWithRankInfo",
+          "items": [
+            10,
+            1,
+            2.5,
+            -1,
+            1e+21,
+            1e-7
+          ],
+          "value": "1",
+          "result": [
+            {
+              "index": 1,
+              "rankedValue": 1,
+              "rank": 7,
+              "keyIndex": -1
+            },
+            {
+              "index": 0,
+              "rankedValue": 10,
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 5,
+              "rankedValue": 1e-7,
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 4,
+              "rankedValue": 1e+21,
+              "rank": 5,
+              "keyIndex": -1
+            },
+            {
+              "index": 3,
+              "rankedValue": -1,
+              "rank": 3,
+              "keyIndex": -1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "title": "Æ ranks as AE",
+    "items": ["Æther", "Aether", "Ether", "æsir"],
+    "value": "ae"
+  },
+  {
+    "title": "Æ is kept with keepDiacritics",
+    "items": ["Æther", "Aether"],
+    "value": "ae",
+    "options": {"keepDiacritics": true}
+  },
+  {
+    "title": "ø ranks as o",
+    "items": ["Smørrebrød", "Smorrebrod", "Søren"],
+    "value": "smor"
+  },
+  {
+    "title": "letters remove-accents leaves alone",
+    "items": ["Straße", "Strasse", "Łódź", "Lodz", "Đà Nẵng", "Da Nang"],
+    "value": "s"
+  },
+  {
+    "title": "Vietnamese stacked diacritics",
+    "items": ["Phở", "Pho", "Ấp", "Ặc", "Ầu"],
+    "value": "a"
+  },
+  {
+    "title": "Cyrillic й and ё",
+    "items": ["йогурт", "иогурт", "ёлка", "елка"],
+    "value": "иог"
+  },
+  {
+    "title": "decomposed accents with keepDiacritics",
+    "items": ["café", "café", "cafe"],
+    "value": "café",
+    "options": {"keepDiacritics": true}
+  },
+  {
+    "title": "ties sort by root collation",
+    "items": ["b", "B", "a", "A", "á", "_a", "-a", " a", "a1", "a10", "a2", "ä", "Z", "z", "'a", "(a", "1", "é", "e", "E"],
+    "value": ""
+  },
+  {
+    "title": "ties sort by root collation with mixed scripts",
+    "items": ["яблоко", "apple", "Äpfel", "äpfel", "αβ", "日本", "عربي", "😀", "apple pie", "apple-pie", "applepie"],
+    "value": "",
+    "options": {"threshold": 0}
+  },
+  {
+    "title": "closeness ranks are fractions",
+    "items": ["abcdefghij", "axxxbxxxc", "abxc", "a b c", "xaxbxcx"],
+    "value": "abc"
+  },
+  {
+    "title": "positions count UTF-16 code units",
+    "items": ["😀abc", "a😀b😀c", "a😀😀😀bc", "ab"],
+    "value": "abc"
+  },
+  {
+    "title": "an astral query",
+    "items": ["😀", "x😀", "😀😀", "😃"],
+    "value": "😀"
+  },
+  {
+    "title": "lowercasing that changes length",
+    "items": ["İstanbul", "istanbul", "Istanbul"],
+    "value": "is"
+  },
+  {
+    "title": "final sigma",
+    "items": ["ΟΔΟΣ", "οδος", "ΟΔΟΣ ΟΔΟΣ"],
+    "value": "οδος"
+  },
+  {
+    "title": "acronyms skip runs of spaces and hyphens",
+    "items": ["the tail-spin test", "multiple  spaces", "edge--case", "-leading", "trailing-"],
+    "value": "tst"
+  },
+  {
+    "title": "acronym of a doubled delimiter",
+    "items": ["multiple  spaces", "m s", "edge--case"],
+    "value": "ms"
+  },
+  {
+    "title": "keys that match nothing keep the item as the ranked value",
+    "items": [{"name": "x"}, {"name": "y"}, {"other": "zz"}],
+    "value": "zz",
+    "options": {"keys": ["name"], "threshold": 0}
+  },
+  {
+    "title": "an empty key list",
+    "items": [{"name": "x"}, {"name": "y"}],
+    "value": "",
+    "options": {"keys": [], "threshold": 0}
+  },
+  {
+    "title": "array values that are not strings",
+    "items": [{"tags": [1, 2.5, null, true]}, {"tags": [25, "2.5"]}, {"tags": 2.5}],
+    "value": "2.5",
+    "options": {"keys": ["tags"]}
+  },
+  {
+    "title": "paths into string and array properties",
+    "items": [{"name": "abc", "tags": ["one", "two"]}, {"name": "abcdef", "tags": ["three"]}],
+    "value": "3",
+    "options": {"keys": ["name.length", "tags.length", "tags.1", "name.0"]}
+  },
+  {
+    "title": "a wildcard over strings and objects",
+    "items": [{"a": ["xy", {"b": "xz"}]}, {"a": {"b": "xq"}}, {"a": "x"}],
+    "value": "x",
+    "options": {"keys": ["a.*", "a.*.b", "a.b"]}
+  },
+  {
+    "title": "a key threshold above the default",
+    "items": [{"name": "Fred", "color": "Red"}, {"name": "Edna", "color": "Blue"}],
+    "value": "ed",
+    "options": {"keys": [{"key": "name", "threshold": 5}, {"key": "color", "maxRanking": 3}], "threshold": 2}
+  },
+  {
+    "title": "minRanking does not lift a non-match",
+    "items": [{"a": "zzz", "b": "abc"}, {"a": "abc", "b": "zzz"}],
+    "value": "ac",
+    "options": {"keys": [{"key": "a", "minRanking": 6}, "b"]}
+  },
+  {
+    "title": "numbers as items without keys",
+    "items": [10, 1, 2.5, -1, 1e21, 1e-7],
+    "value": "1"
+  }
+]
