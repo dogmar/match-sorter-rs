@@ -37,11 +37,14 @@ echo '{"private": true}' > "$work/package.json"
 npm install --prefix "$work" --no-save --no-package-lock --ignore-scripts=false --silent \
   "remove-accents@$accents_version" "esbuild@$esbuild_version"
 
+# Both are written to the work dir first, so a failure leaves the repo as it was.
 node scripts/gen-diacritics.mjs \
   "$work/node_modules/remove-accents/index.js" "$accents_version" \
-  > src/diacritics_table.rs
+  > "$work/diacritics_table.rs"
 node scripts/extract-fixtures.mjs "$work/match-sorter" "$work" "$version" tests/cases.json \
-  > tests/fixtures/upstream.json
+  > "$work/upstream.json"
+mv "$work/diacritics_table.rs" src/diacritics_table.rs
+mv "$work/upstream.json" tests/fixtures/upstream.json
 
 node -e '
 const fs = require("fs")

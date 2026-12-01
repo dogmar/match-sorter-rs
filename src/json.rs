@@ -6,7 +6,7 @@
 //! use serde_json::json;
 //!
 //! let people = [json!({"name": {"first": "baz"}}), json!({"name": {"first": "bat"}})];
-//! let options = Options::with_keys([Key::path("name.first")]);
+//! let options = Options::default().keys([Key::path("name.first")]);
 //! assert_eq!(match_sorter(&people, "ba", &options), [&people[1], &people[0]]);
 //! ```
 

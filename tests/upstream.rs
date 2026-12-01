@@ -132,7 +132,7 @@ fn build_options(options: &Value) -> Result<Options<'static, Value>, String> {
                     .map(build_key)
                     .collect::<Result<Vec<_>, _>>()?,
             ),
-            "threshold" => built.threshold(value.as_f64().ok_or("threshold")?),
+            "threshold" => built.threshold(number(value)?),
             "keepDiacritics" => built.keep_diacritics(value.as_bool().ok_or("keepDiacritics")?),
             "baseSort" => match base_sort_fn(fn_source(value)?)? {
                 Some(f) => built.base_sort(f),
@@ -155,7 +155,7 @@ fn build_key(key: &Value) -> Result<Key<'static, Value>, String> {
                 None => return Err("key object without `key`".into()),
             };
             for (name, value) in fields {
-                let rank = || value.as_f64().ok_or(format!("{name} is not a number"));
+                let rank = || number(value);
                 built = match name.as_str() {
                     "key" => built,
                     "threshold" => built.threshold(rank()?),
@@ -167,6 +167,19 @@ fn build_key(key: &Value) -> Result<Key<'static, Value>, String> {
             Ok(built)
         }
         other => Err(format!("unsupported key {other}")),
+    }
+}
+
+/// A number, including the `{"$num": "Infinity"}` form that the extractor
+/// writes for numbers JSON can't hold.
+fn number(value: &Value) -> Result<f64, String> {
+    match value.get("$num").and_then(Value::as_str) {
+        Some("Infinity") => Ok(f64::INFINITY),
+        Some("-Infinity") => Ok(f64::NEG_INFINITY),
+        Some("NaN") => Ok(f64::NAN),
+        _ => value
+            .as_f64()
+            .ok_or_else(|| format!("expected a number, got {value}")),
     }
 }
 

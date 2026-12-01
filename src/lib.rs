@@ -218,7 +218,8 @@ pub struct RankedItem<'i, T> {
     pub item: &'i T,
     /// Its position in the input.
     pub index: usize,
-    /// The value that gave it its rank: the item itself without keys.
+    /// The value that gave it its rank: the item itself without keys, or when
+    /// no key matched (see [`Options::with_keys`]).
     pub ranked_value: String,
     /// Its rank.
     pub rank: Rank,
@@ -267,6 +268,12 @@ impl<'a, T> Options<'a, T> {
     }
 
     /// Ranks each item by the best of its keys' values.
+    ///
+    /// An item that no key matches gets an empty `ranked_value`, where
+    /// upstream would use the item's JavaScript string form. That only changes
+    /// the order with a [`threshold`](Self::threshold) of `NO_MATCH`. For items
+    /// that implement [`MatchStr`], `Options::default().keys(…)` uses their
+    /// string form, as upstream does.
     pub fn with_keys(keys: impl IntoIterator<Item = Key<'a, T>>) -> Self {
         Options::empty().keys(keys)
     }
@@ -309,7 +316,7 @@ impl<'a, T> Options<'a, T> {
 
 /// The items that match `value`, best first.
 pub fn match_sorter<'i, T>(items: &'i [T], value: &str, options: &Options<'_, T>) -> Vec<&'i T> {
-    ranked_items(items, value, options)
+    match_sorter_with_rank_info(items, value, options)
         .into_iter()
         .map(|r| r.item)
         .collect()
@@ -321,22 +328,6 @@ pub fn match_sorter_with_rank_info<'i, T>(
     value: &str,
     options: &Options<'_, T>,
 ) -> Vec<RankedItem<'i, T>> {
-    ranked_items(items, value, options)
-}
-
-/// The default tie-breaker: compares ranked values with the Unicode root
-/// collation, like JavaScript's `localeCompare`.
-pub fn default_base_sort<T>(a: &RankedItem<'_, T>, b: &RankedItem<'_, T>) -> Ordering {
-    static COLLATOR: OnceLock<CollatorBorrowed<'static>> = OnceLock::new();
-    COLLATOR
-        .get_or_init(|| {
-            CollatorBorrowed::try_new(Default::default(), CollatorOptions::default())
-                .expect("compiled collation data for the root locale")
-        })
-        .compare(&a.ranked_value, &b.ranked_value)
-}
-
-fn ranked_items<'i, T>(items: &'i [T], value: &str, options: &Options<'_, T>) -> Vec<RankedItem<'i, T>> {
     let query = rank::Query::new(value, options.keep_diacritics);
     let threshold = options.threshold.unwrap_or(rankings::MATCHES);
     let mut matched: Vec<RankedItem<'i, T>> = items
@@ -358,6 +349,18 @@ fn ranked_items<'i, T>(items: &'i [T], value: &str, options: &Options<'_, T>) ->
         }
     }
     matched
+}
+
+/// The default tie-breaker: compares ranked values with the Unicode root
+/// collation, like JavaScript's `localeCompare`.
+pub fn default_base_sort<T>(a: &RankedItem<'_, T>, b: &RankedItem<'_, T>) -> Ordering {
+    static COLLATOR: OnceLock<CollatorBorrowed<'static>> = OnceLock::new();
+    COLLATOR
+        .get_or_init(|| {
+            CollatorBorrowed::try_new(Default::default(), CollatorOptions::default())
+                .expect("compiled collation data for the root locale")
+        })
+        .compare(&a.ranked_value, &b.ranked_value)
 }
 
 fn highest_ranking<'i, T>(

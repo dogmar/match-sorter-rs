@@ -51,7 +51,7 @@ A key can set `threshold`, `min_ranking` and `max_ranking`. Options also take
 item's rank, matched value and key alongside it.
 
 With the `json` feature, items can be `serde_json::Value` and keys can be
-upstream's string paths: `Key::path("name.first")`, `Key::path("aliases.*.name")`.
+upstream's string paths: `Options::default().keys([Key::path("name.first")])`.
 
 ## Several words
 
@@ -82,7 +82,10 @@ diacritics. The API is Rust's:
 
 - `key_index` is `None` where upstream has `-1`.
 - `ranked_value` is always a string. Where upstream keeps a non-string value,
-  this has its JavaScript string form.
+  this has its JavaScript string form. When no key matches an item (which only
+  shows with a `NO_MATCH` threshold), `Options::with_keys` leaves it empty.
+  For items that implement `MatchStr`, use `Options::default().keys(…)` to get
+  upstream's behaviour.
 - Keys are closures, or string paths with the `json` feature.
 - A `sorter` sorts in place.
 
@@ -107,8 +110,14 @@ Every Monday, `.github/workflows/upstream.yml` checks for a new upstream
 release. When there is one, it regenerates the files above on an
 `upstream/vX.Y.Z` branch and opens a PR. The PR carries upstream's diff of
 `src/index.ts` and its tests, the tests added or removed, and which ones fail
-against the port. CI doesn't run on PRs opened by that workflow, so the PR
-reports its own test run.
+against the port. If regenerating fails, for example because upstream's tests
+use a jest feature `scripts/extract-fixtures.mjs` doesn't stand in for, the PR
+reports the error instead. CI doesn't run on PRs opened by that workflow, so
+the PR reports its own test run. The workflow needs the repository setting
+**Actions → General → Allow GitHub Actions to create and approve pull requests**.
+
+The fixtures record collation from Node's ICU, so `.node-version` pins the exact
+Node both workflows use.
 
 ## License
 
