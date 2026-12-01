@@ -5,10 +5,10 @@ edition = "2024"
 rust-version = "1.85"
 description = "A faithful Rust port of match-sorter: filter and sort a list by how well each item matches a query"
 license = "MIT"
-repository = "https://github.com/dogmar/match-sorter"
+repository = "https://github.com/dogmar/match-sorter-rs"
 keywords = ["fuzzy", "search", "filter", "sort", "match"]
 categories = ["text-processing", "algorithms"]
-exclude = ["/scripts", "/.github", "/upstream.json"]
+exclude = ["/scripts", "/.github", "/docs", "/upstream.json"]
 
 [features]
 # Item values as `serde_json::Value`, with upstream's dotted key paths (`Key::path`).
