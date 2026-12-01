@@ -82,10 +82,14 @@ diacritics. The API is Rust's:
 
 - `key_index` is `None` where upstream has `-1`.
 - `ranked_value` is always a string. Where upstream keeps a non-string value,
-  this has its JavaScript string form. When no key matches an item (which only
-  shows with a `NO_MATCH` threshold), `Options::with_keys` leaves it empty.
-  For items that implement `MatchStr`, use `Options::default().keys(…)` to get
-  upstream's behaviour.
+  this has its JavaScript string form.
+- `Options::with_keys` takes any item type, so when no key matches an item it
+  can't fall back to the item's string form and uses `""`. For your own types
+  this changes nothing: upstream gives every object the same
+  `"[object Object]"`, so unmatched items keep their input order either way.
+  For types that do have a string form (strings, numbers, JSON values), start
+  from `Options::default().keys(…)` to get upstream's fallback. The difference
+  only shows with a `NO_MATCH` threshold.
 - Keys are closures, or string paths with the `json` feature.
 - A `sorter` sorts in place.
 

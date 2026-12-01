@@ -269,11 +269,16 @@ impl<'a, T> Options<'a, T> {
 
     /// Ranks each item by the best of its keys' values.
     ///
-    /// An item that no key matches gets an empty `ranked_value`, where
-    /// upstream would use the item's JavaScript string form. That only changes
-    /// the order with a [`threshold`](Self::threshold) of `NO_MATCH`. For items
-    /// that implement [`MatchStr`], `Options::default().keys(…)` uses their
-    /// string form, as upstream does.
+    /// For your own types, this ranks exactly as upstream ranks objects. An
+    /// item that no key matches gets an empty `ranked_value`. Upstream gives
+    /// every object the same `"[object Object]"`, so in both cases unmatched
+    /// items tie and keep their input order.
+    ///
+    /// Types that have a string form (strings, numbers, JSON values) should
+    /// start from `Options::default().keys(…)` instead, which falls back to
+    /// that string form as upstream does. With `with_keys` they'd get `""`,
+    /// which only changes their order with a [`threshold`](Self::threshold)
+    /// of `NO_MATCH`.
     pub fn with_keys(keys: impl IntoIterator<Item = Key<'a, T>>) -> Self {
         Options::empty().keys(keys)
     }
