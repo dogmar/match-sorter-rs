@@ -1,5 +1,5 @@
 {
-  "match-sorter": "8.3.2",
+  "match-sorter": "8.3.3",
   "remove-accents": "0.5.0",
   "esbuild": "0.25.5"
 }
