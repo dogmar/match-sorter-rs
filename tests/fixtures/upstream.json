@@ -1,5 +1,5 @@
 {
-  "upstream": "8.3.2",
+  "upstream": "8.3.3",
   "tests": [
     {
       "title": "returns an empty array with a string that matches no items",
@@ -1661,6 +1661,53 @@
               "rank": 3,
               "keyIndex": 1,
               "keyThreshold": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "should match on another key when the best key misses its threshold",
+      "calls": [
+        {
+          "fn": "matchSorter",
+          "items": [
+            {
+              "id": "123",
+              "name": "Order 12 for Bob"
+            },
+            {
+              "id": "456",
+              "name": "Refund"
+            },
+            {
+              "id": "12",
+              "name": "Order 7"
+            }
+          ],
+          "value": "12",
+          "options": {
+            "keys": [
+              {
+                "threshold": 6,
+                "key": "id"
+              },
+              "name"
+            ]
+          },
+          "result": [
+            {
+              "index": 2,
+              "rankedValue": "12",
+              "rank": 7,
+              "keyIndex": 0,
+              "keyThreshold": 6
+            },
+            {
+              "index": 0,
+              "rankedValue": "Order 12 for Bob",
+              "rank": 4,
+              "keyIndex": 1
             }
           ]
         }
@@ -3756,6 +3803,12 @@
               "rank": 5,
               "keyIndex": 0,
               "keyThreshold": 5
+            },
+            {
+              "index": 0,
+              "rankedValue": "Red",
+              "rank": 3,
+              "keyIndex": 1
             }
           ]
         }
